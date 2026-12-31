@@ -1,0 +1,158 @@
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries HAMILTON--JACOBI EQUATIONS \quad / \quad DYNAMICS}
+\hfill{\footnotesize\color{muted}31 December 2026}
+\par\vspace{10pt}
+{\raggedright\noindent\color{ink}\fontsize{22}{25}\selectfont\bfseries
+Every Continuum as a Hamilton--Jacobi\\
+Limit Set for One Near-Flat Metric\par}
+\vspace{7pt}
+\noindent{\large\textbf{Akram Younso}}\quad{\small Project director and contact person}\\[2pt]
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\par\vspace{5pt}\noindent{\color{accent}\rule{\linewidth}{0.7pt}}
+\par\vspace{6pt}
+\noindent\textbf{Abstract.}
+On the flat four-torus we construct smooth Hamiltonians with momentum
+Hessian $2I$ and divergence-free drift for which the equation
+\[
+             h u_h + H(q,Du_h)-h\Delta u_h=0
+\]
+can fail to select a limit even modulo additive constants.
+Every nonempty compact connected metrizable space occurs as the set
+of uniform subsequential limits, up to homeomorphism.
+On the six-torus one smooth Riemannian metric, arbitrarily close
+to flat, realizes all these
+possibilities as the cohomology class varies on one affine line.
+The critical value is a positive definite quadratic form on the
+two-plane containing the line. The parameter forms are harmonic, the volume density is constant
+and the result holds for the Laplace--Beltrami operator of the
+metric itself. The same examples
+belong to every Gevrey class of order strictly greater than one.
+
+Another example has a unique minimizing invariant probability,
+supported on one periodic orbit. Its viscous critical value divided
+by $h$ has exactly $[-(\log 2)/2,0]$ as its cluster set. We derive
+an asymptotic formula at every sufficiently small scale by estimating
+the cost of returning to a saddle through a quadratic tangency.
+The return estimate controls both the nonlinear discounted equation
+and a principal eigenvalue.
+
+\par\vspace{11pt}
+\noindent{\color{accent}\rule{\linewidth}{0.45pt}}
+\figpdf{orbits.pdf}{0.92\linewidth}
+\par\smallskip\noindent{\small\textbf{The return in a section.}
+The linear step doubles $x$ and halves $y$. The dashed arrow is
+one nonlinear step. A shift of $2^{1-m}$ closes the orbit through
+$(2^{-m},1)$ after $m$ linear steps and one return, shown for $m=5$.
+The curves join samples and do not depict the intervening flow.}
+\newpage
+\section{Main results}\label{sec:intro}
+
+Let $\T^d=\R^d/\Z^d$. We take $\Delta=\sum_j\partial_j^2$ and let
+$\Cl(u_h)$ denote the set of uniform limits along sequences $h\downarrow0$.
+A continuum here means a nonempty compact connected metrizable space.
+The critical value at a constant closed form $\omega$ is
+\[
+       \alpha_H(\omega)=\inf_{f\in C^\infty(\T^d)}
+                  \max_q H(q,\omega+Df).
+\]
+We identify covectors with coordinate vectors when using flat coordinates.
+
+\begin{thm}[Constant momentum Hessian]\label{thm:uniform}
+For every continuum $K$ there are smooth $b:\T^4\to\R^4$ and
+$V:\T^4\to[0,\infty)$ such that
+\begin{equation}\label{eq:H}
+ H(q,p)=|p|^2-b(q)\cdot p-V(q),\qquad \alpha_H(0)=0,
+\end{equation}
+and the unique periodic solutions of
+\begin{equation}\label{eq:discount}
+             h u_h+H(q,Du_h)-h\Delta u_h=0
+\end{equation}
+satisfy $\Cl(u_h)\simeq K$. One can use the same divergence-free $b$ for all $K$.
+There is a point $q_*$ with $u_h(q_*)\to0$, so the conclusion also
+holds for $u_h-u_h(q_*)$.
+\end{thm}
+
+The earlier examples in \cite{prior} used a kinetic energy whose Hessian could vanish. Here the Hessian is constant and positive definite, and the same drift serves every continuum. Taking $K$ to be an interval answers the general convergence question
+in \cite[Remark 4(iv)]{MNT} negatively with a uniformly positive
+momentum Hessian. The example uses a drift. The fixed mechanical
+problem with $b=0$ has different features. In particular
+\cite{MNT} proves convergence at equal discount and viscosity in a
+nondegenerate mechanical setting. Results for a finite hyperbolic
+Aubry set appear in \cite{ISM}. The regime of a faster vanishing
+viscosity is studied in \cite{WZ}. For the pure vanishing-viscosity
+problem see also \cite{LTY}.
+
+\begin{thm}[One Riemannian metric]\label{thm:metric}
+Arbitrarily close to the standard flat metric in $C^\infty$,
+there is a single Riemannian metric $g$ on $\T^6=\T^4\times\T^2$,
+with last two coordinates $\xi,\eta$, for which the geodesic
+Hamiltonian $G(x,p)=|p|_{g^*}^2$ satisfies
+\[
+            \alpha_G(a\,d\xi+r\,d\eta)=a^2+r^2
+                      \qquad(a,r\in\R).
+\]
+Its volume density in these coordinates
+is one, and $d\xi,d\eta$ are harmonic. For every continuum $K$ there exists $c\in[0,1]$
+such that, at $\omega=d\xi+c\,d\eta$, the solutions of
+\begin{equation}\label{eq:metric}
+       h u_h+G(x,\omega+Du_h)-h\Delta_g u_h=\alpha_G(\omega)
+\end{equation}
+have $\Cl(u_h)\simeq K$. The same $c$ works for the flat Laplacian.
+For either operator all limiting functions vanish at a common point.
+The two operators have the same limits along every convergent
+subsequence.
+\end{thm}
+
+Each cluster set above is obtained with the equation, including the
+class, fixed while $h$ tends to zero. The parameter $c$ chooses the
+entire family of limits. In a compact family continuous for $h>0$ the
+cluster set is always a continuum, by nested intersection of the
+closures of the images of $(0,\delta)$. The theorem realizes the
+full range allowed by this observation.
+
+\begin{thm}[One minimizing probability]\label{thm:spectral}
+There are smooth data \eqref{eq:H} on $\T^4$ with $\operatorname{div} b=0$
+for which the only
+minimizing invariant probability is supported on one periodic orbit
+$\Gamma$. Write $k_h$ for the constant admitting a periodic solution
+of
+\[
+                  H(q,Dv_h)-h\Delta v_h=k_h .
+\]
+Then, with $\cd=(\log 2)/2$,
+\begin{equation}\label{eq:ranges}
+    \Cl(k_h/h)=[-\cd,0],\qquad
+    \Cl\big(u_h(q)\big)=[0,\cd]\quad(q\in\Gamma)
+\end{equation}
+for the solution of \eqref{eq:discount}. Thus $k_0=0$ has no
+right derivative as a function of viscosity. In this example the
+limits of $u_h$ differ only by additive constants.
+\end{thm}
+
+\begin{thm}[Regularity]\label{thm:reg}
+All coefficients in Theorems~\ref{thm:uniform}--\ref{thm:spectral}
+can be chosen to belong simultaneously to all Gevrey classes of
+order $s>1$. Thus for every such $s$ each coefficient satisfies
+$\|D^r f\|_\infty\le C_s^{r+1}(r!)^s$ for all $r\ge0$.
+\end{thm}
+
+In Theorem~\ref{thm:spectral} a zero-cost homoclinic trajectory and
+a neutral transverse variable are present. Uniqueness of the minimizing
+probability is compatible with both. This distinction matters for
+the comparison with hyperbolic selection.
+
+\smallhead{The mechanism}
+Put $\delta=\sqrt h$ and $N=\log_2(1/\delta)$. A return to a small
+neighborhood of a saddle launches a new excursion. On the way out,
+noise of order $\delta$ is amplified by approximately $2^m$ over
+$m$ turns. The path has to return through an interval of width
+$\sqrt\delta$. If $m\sim aN$ with $1/2\le a\le1$, the logarithmic
+cost per unit time is
+\[
+          (\log 2)\left(1-\frac{1}{2a}\right).
+\]
+We prove both inequalities in this formula. One of them allows arbitrary
+combinations of excursions and arbitrary starting points. Smooth
+changes of the return map and of the potential prescribe the shortest
+affordable return at each scale. A local comparison then transfers
+the resulting logarithmic rate to the discounted solution.

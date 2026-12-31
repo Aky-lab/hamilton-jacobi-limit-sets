@@ -1,0 +1,120 @@
+\section{Determination by invariant measures}\label{sec:principle}
+
+We give the analytic facts for smooth periodic data $b,V$ with
+$V\ge0$. Use smooth symmetric matrix fields $0<\Jq\le\Aq$ on
+a flat torus, and write $|p|_\Aq^2=p^t\Aq p$. We allow
+\begin{equation}\label{eq:pde}
+  h u_h+|Du_h|_\Aq^2-b\cdot Du_h-V-h\divv(\Jq Du_h)=0 .
+\end{equation}
+The case $\Aq=\Jq=I$ suffices for Theorems~\ref{thm:uniform}
+and \ref{thm:spectral}. The distinction between the matrices
+will allow a metric of constant volume density in
+Theorem~\ref{thm:metric}.
+
+A probability is called admissible here if it is invariant under
+the flow of $b$ and supported on $\{V=0\}$. In this convention the
+drift is in the forward direction of the stochastic control problem.
+The Lagrangian dual to $|p|_\Aq^2-b\cdot p-V$ is
+$|v+b|_{\Aq^{-1}}^2/4+V$ and its zero-action orbits use the reverse
+time direction.
+
+\begin{lem}[Bounds]\label{lem:bounds}
+Equation \eqref{eq:pde} has a unique smooth solution for $h>0$.
+For $0<h\le1$ it satisfies $0\le h u_h\le\max V$ and
+$\|Du_h\|_\infty\le C$. If a probability $\nu$ is stationary for
+$h\divv(\Jq D\,\cdot\,)+B\cdot D$, with $B$ smooth, then
+\begin{equation}\label{eq:stationary}
+    h\int u_h\,d\nu
+       \le\int\left(V+\tfrac14|B-b|_{\Aq^{-1}}^2\right)d\nu .
+\end{equation}
+\end{lem}
+\begin{proof}
+The maximum principle gives the value bounds and uniqueness.
+At a maximum of $|Du_h|^2/2$, differentiating
+the equation and applying the second derivative test gives, with
+$p=Du_h$ and $S=D^2u_h$ at that point,
+\[
+        c h|S|^2\le C(|p|^3+|p|^2+|p|)+C h|S||p|.
+\]
+Indeed the derivatives of $\Aq$ give the cubic term, those of
+the principal part $\Jq$ give the last term, and terms in $Sp$
+vanish. Absorb half the left side. For large $|p|$, the equation
+implies $h|\operatorname{tr}(\Jq S)|\ge c'|p|^2$, hence the
+remaining left side is at least $c''|p|^4/h$. This proves the
+gradient bound. For fixed $h$ use continuation from $V=0$ to
+$V$ by multiplying $V$ by a number in $[0,1]$. The linearization
+is invertible by the positive zeroth-order term and elliptic
+theory. The bounds give uniform $W^{2,p}$ estimates for finite
+$p>1$, then $C^{2,\alpha}$ bounds by Sobolev embedding and
+Schauder theory, and smoothness by bootstrapping. This also
+gives continuity with respect to $h>0$. Integrating the equation
+against $\nu$ and completing a square proves \eqref{eq:stationary}.
+\end{proof}
+
+We use \eqref{eq:stationary} with the following product laws.
+For coordinates $(r,t)$ use a smooth $J(r)$ with unique minimum
+zero at $r_0$, take density proportional to $\exp(-J/h)$ in $r$
+and uniform measure in $t$, and use
+$B=-\Jq D J+\sigma\partial_t$ for any constant $\sigma$.
+Stationarity follows by integration by parts. The same formula
+works without a $t$ coordinate, omitting the last term. For $J$
+equal to $a|r-r_0|^2$ locally, $a>0$, the second moment about
+$r_0$ is $O(h/a)$, with an asymptotic constant depending only on
+dimension. With a quartic minimum $|r-r_0|^4$, the moment of
+order $k>0$ is $O(h^{k/4})$. These statements follow by rescaling,
+with exponentially small contributions away from a fixed neighborhood.
+
+\begin{lem}[Trace isometry]\label{lem:trace}
+Suppose $\|u_h\|_\infty$ stays bounded as $h\downarrow0$.
+If $u,v$ are two uniform limits, allowing even two different fixed
+$\Jq$ for the same $\Aq,b,V$, then
+\begin{equation}\label{eq:isometry}
+       \max_q(u(q)-v(q))=\max_{\mu\ \mathrm{admissible}}
+                             \int(u-v)\,d\mu .
+\end{equation}
+Each limit is constant on every periodic orbit of $b$ in $\{V=0\}$.
+\end{lem}
+\begin{proof}
+For fixed $T>0$ every such limit has the formula
+\begin{equation}\label{eq:dpp}
+ u(q)=\min_{\substack{\gamma(0)=q\\ \gamma\ \mathrm{absolutely\ continuous}}}
+ \left\{\int_0^T \left(V(\gamma)+\tfrac14
+          |\dot\gamma-b(\gamma)|^2_{\Aq(\gamma)^{-1}}\right)ds
+                              +u(\gamma(T))\right\}.
+\end{equation}
+For completeness, apply It\^o's formula to $e^{-hs}u_h(Y_s)$ for
+\[
+ dY_s=\big((b+h\divv\Jq)(Y_s)+a_s\big)\,ds
+       +\sqrt{2h}\,\Jq^{1/2}(Y_s)dB_s,\qquad Y_0=q .
+\]
+Here $B_s$ is standard Brownian motion and
+$(\divv\Jq)_i=\sum_j\partial_j\Jq_{ji}$. Completing the square
+gives the infimum formula with expected discounted running cost
+$V+|a|^2_{\Aq^{-1}}/4$ and terminal cost $e^{-hT}u_h$, with equality
+at the bounded feedback $a_s=-2\Aq Du_h(Y_s)$, evaluating both
+factors at the state. Against every deterministic control in
+$L^2([0,T])$, Gronwall's inequality and the martingale maximal
+inequality give expected uniform distance $O_T(\sqrt h)$ to
+the ordinary equation $\dot\gamma=b(\gamma)+a_s$. Thus the
+cost converges for each such control. Conversely, use the
+optimal control paths as time functions in this ordinary
+equation for each realization. The same distance estimate holds,
+independently of the control. Since the optimal controls are
+uniformly bounded, the expected cost difference tends to zero
+also for the position-dependent quadratic form. Every such
+ordinary path costs at least the deterministic infimum. This
+proves \eqref{eq:dpp}. A minimizer exists by weak compactness
+of bounded controls in $L^2$, uniform compactness of the paths
+and lower semicontinuity of the integral. On a zero-cost periodic
+orbit the value is nondecreasing forward, hence constant.
+
+Start at a maximizer of $u-v$ and follow a minimizing path for $v$.
+The path stays in the maximizing set by applying \eqref{eq:dpp}
+to each initial segment. Its total running cost is at most
+$2\|v\|_\infty$, independently of $T$. A limit of its occupation
+probabilities as $T\to\infty$ is supported on $\{V=0\}$ and is
+invariant under $b$. Indeed for every smooth test function $\phi$
+the average of $D\phi\cdot b$ differs from
+$(\phi(\gamma(T))-\phi(q))/T$ by $O_\phi(T^{-1/2})$ by
+Cauchy--Schwarz. This proves \eqref{eq:isometry}.
+\end{proof}

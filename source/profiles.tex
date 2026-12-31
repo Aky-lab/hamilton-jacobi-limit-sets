@@ -1,0 +1,105 @@
+\section{An explicit family of critical solutions}\label{sec:profiles}
+
+Define $d_c(q,E)$ as the infimum of
+\[
+        \int_0^T\left(V_c(\gamma)
+                   +\tfrac14|\dot\gamma-b(\gamma)|_{\Aq(\gamma)^{-1}}^2\right)dr
+\]
+over $T>0$ and absolutely continuous paths from $q$ to $E$ in
+time $T$. This quantity is finite and Lipschitz in $q$, uniformly
+on bounded parameter intervals, by prepending a short segment
+at unit speed. It is zero on $E$ by taking short constant paths.
+For $v\in\mathcal Q$ put
+\begin{equation}\label{eq:profile}
+ U_c(v)(q)=\min\left\{ d_c(q,E_0),\
+                   \inf_{i\ge1}\big(w_i v_i+d_c(q,\Gamma_i)\big)\right\},
+       \quad d_w(v,v')=\sup_i w_i |v_i-v'_i|.
+\end{equation}
+The metric $d_w$ induces the compact product topology because
+$w_i>0$ and $w_i\to0$. Formula \eqref{eq:profile} is nonexpanding
+from this metric to the uniform norm.
+
+\begin{thm}[Profiles and moving parameters]\label{thm:profiles}
+For $c\in\mathcal C$ the map $U_c$ is an isometry of
+$(\mathcal Q,d_w)$ into $C(\T^4)$, and
+\begin{equation}\label{eq:tracking}
+       \|u_{h,c}-U_c(g(N_h,c))\|_\infty\longrightarrow0
+                       \quad \text{uniformly on }\mathcal C.
+\end{equation}
+For $c\notin\mathcal C$ there is convergence to $U_c(\mathbf 1)$,
+where $\mathbf 1=(1,1,\ldots)$. At every $c_0\in\mathcal C$,
+\begin{equation}\label{eq:joint}
+      \left\{\lim_{n\to\infty}u_{h_n,c_n}:
+                 h_n\downarrow0,\ c_n\to c_0\right\}
+                         = U_{c_0}(\mathcal Q).
+\end{equation}
+All these statements hold with \eqref{eq:matrices} in
+\eqref{eq:pde}, and for fixed $\Aq$ the profiles are independent
+of $\Jq$.
+\end{thm}
+\begin{proof}
+First suppose $c_n\to c_0$, $h_n\downarrow0$ and a uniform
+limit $u$ exists. It obeys \eqref{eq:dpp} with $V_{c_0}$.
+By \eqref{eq:reference}, \eqref{eq:allbox} and constancy on
+the orbits, its values there are $0$ and $w_i v_i$ for some
+$v\in\mathcal Q$. We claim $u=U_{c_0}(v)$. One inequality
+$u\le U_{c_0}(v)$ follows by using paths to the indicated
+sets. For the other, start at $q$ and follow minimizing
+paths in \eqref{eq:dpp} for times tending to infinity. As
+in Lemma~\ref{lem:trace}, subsequential occupation limits are
+admissible. They are supported on the compact set
+\[
+                    \mathcal S=E_0\cup\bigcup_i\Gamma_i .
+\]
+Thus some intermediate points along those paths have distance
+to $\mathcal S$ tending to zero. The initial portions are
+minimizing in \eqref{eq:dpp}. Join their endpoints to the
+nearest points in $\mathcal S$ at unit speed, adding $o(1)$
+in action and changing the terminal value by $o(1)$. This
+gives $U_{c_0}(v)(q)\le u(q)$.
+
+Conversely, fix $c_0\in\mathcal C$ and $v\in\mathcal Q$.
+For each $l$ keep the first $l-1$ blocks of the code for $c_0$,
+take the $l$-th block to round $v$ to its allowed grid and tail,
+and complete the code arbitrarily to $c_l\in\mathcal C$. Then
+$c_l\to c_0$. With $h_l=2^{-2R_l}$,
+$g(N_{h_l},c_l)\to v$. By \eqref{eq:coordinate} and compactness,
+every subsequential limit has exactly the prescribed values, and
+the preceding representation gives $u_{h_l,c_l}\to U_{c_0}(v)$.
+This proves \eqref{eq:joint} and also shows that $U_{c_0}(v)$
+has the exact trace $w_i v_i$ on each orbit. Hence the
+nonexpanding inequality in \eqref{eq:profile} is an equality.
+
+The map $(c,v)\mapsto U_c(v)$ is continuous on
+$\mathcal C\times\mathcal Q$. To prove it, let
+$(c_n,v^n)\to(c_0,v)$. By the realization just proved, approximate
+each $U_{c_n}(v^n)$ within $1/n$ by a solution with viscosity
+less than $1/n$ and parameter within $1/n$ of $c_n$.
+Every limit of the approximants has the specified trace for
+$v$, hence equals $U_{c_0}(v)$. Compactness proves continuity.
+To obtain \eqref{eq:tracking}, pass along any sequence to limits
+of $c$, $g(N_h,c)$ and $u_{h,c}$. Equation \eqref{eq:coordinate}
+and the representation identify the last limit, and continuity
+then proves the uniform assertion. Off $\mathcal C$, use
+\eqref{eq:outside} in the same representation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Embed $K$ in $\mathcal Q$ and take $c\in\mathcal C$ from
+Lemma~\ref{lem:continuum}. Use the drift and potential
+\eqref{eq:glue} with this fixed $c$ and $\Aq=\Jq=I$. Since $N_h$
+runs through all sufficiently large real numbers,
+\eqref{eq:tracking} gives the cluster set $U_c(K)$, isometric
+to the embedded $K$ for $d_w$. The critical value and the
+normalization were proved in Section~\ref{sec:channels}.
+\end{proof}
+
+\begin{remark}
+Even for a prescribed singleton of limits at $c_0$, the joint
+limit set \eqref{eq:joint} is infinite dimensional. Moreover,
+if the two matrices $\Jq$ and $\widetilde\Jq$ meet
+\eqref{eq:matrices} with the same $\Aq$, the
+two solution families differ by $o(1)$ in uniform norm at each
+fixed $c$, uniformly for $c\in\mathcal C$, by \eqref{eq:tracking}
+and \eqref{eq:outside}.
+\end{remark}

@@ -1,0 +1,93 @@
+\section{A local survival estimate}\label{sec:transfer}
+
+The exponential substitution admits two useful versions when the
+quadratic form and the viscosity differ. Put
+\[
+  \Pq=\Aq-\Jq\ge0,\quad w_h=e^{-u_h/h},\quad
+  b_0=b,\quad b_1=b-2\Pq Du_h,\quad
+  V_0^{\rm loc}=V,\quad V_1^{\rm loc}=V+|Du_h|_\Pq^2 .
+\]
+For $e=0,1$ let $Q^e$ be the diffusion with generator
+$\mathcal L_e=h\divv(\Jq D\,\cdot\,)+b_e\cdot D$. Write $M^e_s$
+for its noise martingale $\sqrt{2h}\int_0^s\Jq^{1/2}(Q^e_r)dB_r$.
+The It\^o drift is $b_e+h\divv\Jq$. Direct substitution gives
+\begin{equation}\label{eq:linear}
+  (\mathcal L_e+u_h-V_e^{\rm loc}/h)w_h
+            =-(1-e)|Du_h|_\Pq^2\,w_h/h .
+\end{equation}
+At any bounded stopping time $\tau$, It\^o's formula therefore
+gives
+\begin{equation}\label{eq:fk}
+ w_h(q)\ \ge\ \Ebb_q\left[\exp\left(\int_0^\tau
+        (u_h-V_e^{\rm loc}/h)(Q^e_s)\,ds\right) w_h(Q^e_\tau)\right],
+\end{equation}
+with equality for $e=1$. The crucial control on the added drift is
+\begin{equation}\label{eq:extra}
+        |b_1-b|^2\le4\|\Pq\|_\infty (V_1^{\rm loc}-V).
+\end{equation}
+
+\begin{prop}[Transfer]\label{prop:transfer}
+Assume the solutions of \eqref{eq:pde} are uniformly bounded. Let
+$\Omega$ be the whole torus or an open set with
+\begin{equation}\label{eq:boundary}
+      \min_{\partial\Omega}u_h\ge\min_{\overline\Omega}u_h+\gamma
+\end{equation}
+for some $\gamma>0$ and all small $h$. Suppose that there is exactly
+one admissible probability $\mu$ supported in $\overline\Omega$.
+Write $m_h^*=\int u_h\,d\mu$.
+
+Consider times $T=T_h\to\infty$ with $\sqrt h\,T\to0$, a fixed
+sufficiently large $B>0$, and a tolerance $\rho_h\to0$.
+Call a path of process $e$ good if it stays in $\Omega$ up to time
+$T$ and
+\begin{equation}\label{eq:good}
+    \sup_{0\le s\le T}|M_s^e|\le\rho_h,\qquad
+           \int_0^T V_e^{\rm loc}(Q^e_s)\,ds\le B h T .
+\end{equation}
+Write $Z_T^e(q,D)$ for the expectation of
+$\exp(-\int_0^T V_e^{\rm loc}(Q^e_s)\,ds/h)$ restricted to good paths
+with endpoint in $D$.
+\begin{enumerate}
+\item If $\rho_h^2/(hT^2)\to\infty$, then
+\begin{equation}\label{eq:upperZ}
+          m_h^*\ge -\frac1T\log\sup_{q\in\Omega}Z_T^1(q,\Omega)-o(1).
+\end{equation}
+\item For every nonempty compact $D=D_h\subset\Omega$,
+\begin{equation}\label{eq:lowerZ}
+          m_h^*\le -\frac1T\log\inf_{q\in D}Z_T^0(q,D)+o(1).
+\end{equation}
+One may retain just a subevent of the good returns on the right.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Uniformly on good paths the time average of $u_h$ is $m_h^*+o(1)$.
+Indeed any limit of the occupation probabilities is supported
+on $\{V=0\}\cap\overline\Omega$. The total variation of the
+integrated extra drift $b_e-b$ is $O(\sqrt h\, T)$ by
+\eqref{eq:extra} and Cauchy--Schwarz. For each fixed time length
+$s_0$, every segment of that length differs from the deterministic
+$b$-flow from its first point by at most
+$C_{s_0}(\rho_h+\sqrt h\,T+hT)$ by Gronwall's inequality. Comparison
+of time averages with their $s_0$-translates shows invariance.
+Uniqueness gives the limit $\mu$. Precompactness of $u_h$ now
+proves the assertion by the subsequence criterion.
+
+For \eqref{eq:upperZ} use equality in \eqref{eq:fk} at a maximum of
+$w_h$ on $\overline\Omega$, stopping at the first exit or at $T$.
+After division by the maximum, the exit contribution is bounded
+by $\exp(C T-\gamma/h)$ by \eqref{eq:boundary}. The ratio of the
+endpoint value to the maximum is at most one for all the other
+paths. The contribution with excessive running cost is at most
+$\exp((C-B)T)$, and that of excessive noise at most
+$C\exp(CT-c\rho_h^2/(hT))$ by the exponential martingale inequality
+in each coordinate, since the quadratic variations are bounded
+by $C h T$. Choose $B>C+1$. The sum of the three bounds is $o(1)$.
+Thus
+\[
+              1\le o(1)+\exp((m_h^*+o(1))T)
+                                  \sup_{q\in\Omega}Z_T^1(q,\Omega).
+\]
+For \eqref{eq:lowerZ} start at a minimum of $w_h$ on $D$ and retain
+only good paths of process zero returning to $D$. The endpoint
+ratio is at least one, proving the reverse rate bound.
+\end{proof}

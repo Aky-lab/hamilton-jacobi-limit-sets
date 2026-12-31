@@ -1,0 +1,109 @@
+\section{Reading the value on an orbit}\label{sec:local}
+
+Here we return to physical coordinates on the flat four-torus. Place
+a model of Section~\ref{sec:flow} in a band $\Omega$ with transverse
+coordinate $Z=(z-z_0)/d_0$, $|Z|<1$, where $d_0>0$ is fixed.
+Alternatively take the single whole-torus model with $Z=z$ on
+a circle. The first two coordinates use the fixed change of chart
+in Section~\ref{sec:flow}. In local coordinates suppose that
+\begin{equation}\label{eq:speed}
+              b=s(\mathcal B,0,1),\qquad V=s^2\cV ,
+\end{equation}
+where $s>0$ is a fixed speed and the vector field is written in
+the changed coordinates. The potential may include the increase
+away from the central transverse slice as before. Let $\mu$ be
+uniform time measure on the central periodic orbit $\Gamma$.
+In this and subsequent applications of \eqref{eq:pde} take, in
+the original physical coordinates,
+\begin{equation}\label{eq:matrices}
+  \Aq=\operatorname{diag}(1,1,\lambda,1),\qquad
+  \Jq=\operatorname{diag}(1,1,\lambda',1),\qquad
+                      1\le\lambda'\le\lambda\le4 ,
+\end{equation}
+where $\lambda,\lambda'$ are fixed smooth functions. The prime
+here distinguishes two functions.
+
+\begin{prop}[Orbit formula]\label{prop:orbit}
+Suppose \eqref{eq:boundary} holds in the band case, the solutions
+of \eqref{eq:pde} are uniformly bounded, and the hypotheses of
+Proposition~\ref{prop:cost} hold with \eqref{eq:inverse}.
+Then
+\begin{equation}\label{eq:orbit}
+ \sup_{q\in\Gamma}\left|u_h(q)-s\cd\,g\left(\log_2(1/\sqrt h)\right)\right|
+                         \longrightarrow0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+Lemma~\ref{lem:orbit} gives uniqueness of the admissible probability
+in the closed region, where in the band case we use the same
+coefficients up to its boundary with $W>0$ there. Rescale time by
+$r=s\,t_{\rm phys}$ and put
+\[
+           \delta=\sqrt{h/s},\qquad N=\log_2(1/\delta).
+\]
+For either process of Section~\ref{sec:transfer} the noise
+after Brownian scaling has the form in Section~\ref{sec:estimate},
+with constant positive coefficients in the first two variables
+and phase. The term $h\divv\Jq$ gives only a drift of order
+$\delta^2$ in $Z$. The additional drift $b_1-b$ is also purely
+transverse and gives $dH$ in \eqref{eq:transverse}. For process
+zero $H=0$. In the local variables the basic potential satisfies
+\[
+ \frac1h\int_0^{T/s} V(Q_{t_{\rm phys}})\,dt_{\rm phys}
+                =\delta^{-2}\int_0^T\cV(Q_{r/s})\,dr .
+\]
+For \eqref{eq:upperZ} use times $T/s$ with $T=KN$ and physical
+tolerance $\delta^{1-\epsilon}$. The noise and cost bounds imply
+\eqref{eq:scaledgood} with suitable fixed constants, since
+$V_1^{\rm loc}\ge V$ and on good paths
+$\int_0^T |dH|\le C\delta T=o(\delta^{1-\epsilon})$ by
+\eqref{eq:extra}. The ratio
+of squared tolerance to $h(T/s)^2$ tends to infinity. Dropping
+the weight, which is at most one, and using \eqref{eq:lowercost}
+gives
+\[
+     s^{-1}\int u_h\,d\mu\ge \cd\, g(N)
+                     -C_2(\epsilon+K^{-1})-o(1).
+\]
+For \eqref{eq:lowerZ} use $T=m+1$ and the returns to \eqref{eq:D}.
+They satisfy the required bounds with any fixed positive constants
+after rescaling, and \eqref{eq:uppercost} gives the reverse
+inequality with error $o(1)$. Send $K$ to infinity and $\epsilon$
+to zero after taking limits in $h$. The argument of $g$ in
+\eqref{eq:orbit} differs from $N$ by a fixed additive constant.
+The Lipschitz bound in $\log N$ makes the difference of the
+values tend to zero. Finally the oscillation of $u_h$ on
+$\Gamma$ tends to zero by compactness and Lemma~\ref{lem:trace}.
+\end{proof}
+
+We give a bound for ensuring the boundary hypothesis independently
+in many disjoint bands. In its statement the functions $W,\theta$
+are flat at the central point, and the cost near $Z=0$ is precisely
+\eqref{eq:cost}.
+\begin{lem}[Central bound]\label{lem:central}
+For models \eqref{eq:speed}, there is an absolute constant $C_5$
+depending only on the fixed first two coordinate scales and local
+drift in \eqref{eq:linearS}, such that
+\[
+              \limsup_{h\downarrow0}\frac1s\int u_h\,d\mu\le C_5 .
+\]
+The bound is independent of the width, the speed, the functions
+in \eqref{eq:matrices} and the
+extension of the coefficients outside the central neighborhood.
+The limiting operation is for a fixed band and fixed coefficients.
+\end{lem}
+\begin{proof}
+Use \eqref{eq:stationary} in the physical coordinates, with
+$r$ the first three coordinates, $r_0$ their value on $\Gamma$,
+$J=s|r-r_0|^2$ locally and constant phase speed $s$. Near the
+orbit, $|B-b|\le C s|r-r_0|$ with an absolute constant since the
+spatial drift in the first two variables is linear there, and
+$V=s^2 o(|r-r_0|^2)$ for each fixed model. Thus
+\[
+       \int\left(V+\tfrac14|B-b|_{\Aq^{-1}}^2\right)d\nu
+                           \le C s h+o(h).
+\]
+The tails away from the neighborhood are exponentially small
+for this fixed band. By the uniform gradient bound, $\int u_h\,d\nu$
+differs from $\int u_h\,d\mu$ by $o(1)$. This proves the claim.
+\end{proof}

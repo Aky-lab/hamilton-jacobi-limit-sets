@@ -1,0 +1,130 @@
+\section{Prescribing the cost at every scale}\label{sec:weights}
+
+We first give a construction for a single prescribed scalar function.
+The extra freedom used for a family of functions will be described
+in Section~\ref{sec:coding}.
+
+\subsection{Smoothness conventions}
+
+Write $\reg=\bigcap_{s>1}G^s$ for the class in
+Theorem~\ref{thm:reg}. We use it locally on compact coordinate
+sets, with uniform constants when a family is specified. We record
+some elementary details to address the accumulation of supports.
+
+Products, compositions and reciprocals bounded away from zero
+preserve $\reg$. For compositions, after division by $r!$ the
+chain rule is bounded, up to factors exponential in $r$, by a sum
+over $j_1+\cdots+j_l=r$ with positive parts of terms
+$(l!\prod_i j_i!)^{s-1}$. These are at most $(r!)^{s-1}$ since
+$l!\prod_i j_i!\le r!$, and there are at most $2^{r-1}$ ordered
+compositions. This argument works with norms of multilinear
+derivatives. Analytic outer functions on a neighborhood of a
+compact range are allowed. Integration of a function of one
+variable also preserves the bounds.
+
+A useful cutoff ingredient is
+\begin{equation}\label{eq:omega}
+ \omega_0(v)=
+ \begin{cases}
+    \exp(-\exp(1/v^2))&v>0,\\
+    0&v\le0 .
+ \end{cases}
+\end{equation}
+For $v>0$ small, in a complex disk of radius $c v^3$ about $v$,
+the real part of $\exp(1/w^2)$ is at least $c'\exp(1/v^2)$.
+This follows by bounding $|1/w^2-1/v^2|$ by a small constant.
+Cauchy's estimate bounds the $r$-th derivative by
+\[
+       r!(C v^{-3})^r\exp(-c'\exp(1/v^2)).
+\]
+It tends to zero at zero for every $r$. Its supremum is bounded
+by $C^{r+1}r!(1+\log(r+2))^{3r/2}$, by maximizing
+$u^{3r/2}\exp(-c'e^u)$ for $u>0$. This gives $\omega_0\in\reg$.
+Ratios such as $\omega_0(v)/(\omega_0(v)+\omega_0(1-v))$ give
+step functions with a smooth transition. These supply all the
+fixed cutoffs in Section~\ref{sec:flow}, including a function $P$
+with the stated zero set. For instance add the one-sided functions
+of the signed distances beyond the four sides of $S_0$, patch to
+a positive constant away from this box, and insert $s^4+y^4$ by
+a second cutoff at the other zero. The moving boxes there use
+explicit translations, rotations, scalings and a shear, with
+explicit inverses. Pulling cutoffs along these maps and using
+smooth time changes built from \eqref{eq:omega} produces a drift
+in $\reg$, jointly in position, phase and the shift parameter.
+
+We also use the elementary estimate, for fixed $b,c>0$,
+\begin{equation}\label{eq:absorb}
+   \sup_{u\ge1} u^{b(r+1)}\exp(-c e^u)
+          \le C_\eta^{r+1}(r!)^\eta
+                         \qquad(\eta>0).
+\end{equation}
+The same maximization proves it. Thus the loss from rescaling a
+fixed cutoff by an inverse length polynomial in $u$ can be absorbed
+in an arbitrarily small increase of Gevrey order if the amplitude
+is bounded by $C\exp(-c e^u)$. To get the desired order $s>1$
+start with any order strictly between $1$ and $s$.
+
+\subsection{Choosing the short returns}
+
+Let $g:[1,\infty)\to[0,1]$ be Lipschitz as a function of $\log N$
+with Lipschitz constant at most $1/8$. Define
+\begin{equation}\label{eq:inverse}
+    a(N)=\frac{1}{2-g(N)},\qquad A(N)=N a(N),\qquad f=A^{-1}.
+\end{equation}
+Then $1/4\le A'\le2$ almost everywhere, $A$ is strictly increasing,
+and $M\le f(M)\le2M$ for $M\ge1$. In particular
+\begin{equation}\label{eq:target}
+                   L(N)=\cd\, g(N),\qquad \cd=\tfrac12\log 2 .
+\end{equation}
+
+Take the sequence of distinct integer scales
+\begin{equation}\label{eq:scales}
+       M_k=\lceil \exp(\sqrt k)\rceil,\qquad
+       U_k=\left[\frac1k,\frac1k+\frac1{8k^2}\right],
+                     \qquad k\ge k_0 .
+\end{equation}
+Here $k_0$ is a sufficiently large absolute integer. The intervals
+$U_k$ are disjoint, $M_{k+1}/M_k\to1$, and $M_k$ grows faster than
+any power of $k$. Choose a smooth positive background away from
+zero, flat at zero, for example $W_*(z)=\omega_0(z^2)$ near
+zero, extended positively in $\reg$ to the rest of the coordinate
+range. It satisfies
+\[
+                    \sup_{U_k} W_*=o(2^{-5M_k}).
+\]
+Use two fixed cutoffs $0\le\phi,\psi\le1$ in $\reg$, supported
+in the interior of $[0,1]$, with $\phi=1$ on the middle third and
+$\psi=1$ on a neighborhood of $\supp\phi$. Denote their rescalings
+from $[0,1]$ to an interval $U$ by $\phi_U,\psi_U$, extended by zero.
+Set
+\begin{equation}\label{eq:scalarbumps}
+   \theta(z)=\sum_{k\ge k_0}2^{1-M_k}\phi_{U_k}(z),\qquad
+   W(z)=W_*(z)+\sum_{k\ge k_0}2^{-2 f(M_k)}\psi_{U_k}(z).
+\end{equation}
+These functions are in $\reg$ and are flat at zero. Indeed every
+fixed derivative of each sum tends to zero there and away from zero
+there is at most one nonzero summand at any point. For the uniform
+bounds use \eqref{eq:absorb} with $u=\sqrt k$. The argument
+continues to apply if each interval is divided into polynomially
+many equal parts with separate bumps of amplitudes $O(2^{-cM_k})$.
+All the bounds are uniform over $g$.
+
+\begin{lem}\label{lem:weights}
+For the data \eqref{eq:scalarbumps}, hypotheses (i) and (ii) of
+Section~\ref{sec:estimate} hold with \eqref{eq:inverse}.
+\end{lem}
+\begin{proof}
+If $\theta(z)>0$, then for the associated $M=M_k$ one has
+$W(z)\ge 2^{-2 f(M)}$. Thus $W(z)\le C\delta^{2-2\epsilon}$
+implies $f(M)\ge (1-\epsilon)N-O_C(1)$. Applying $A$ gives
+$M\ge A(N)-2\epsilon N-O_C(1)$ and proves (i).
+Choose $m$ to be the first $M_k$ at least $A(N)+\sqrt N$.
+Then $m=A(N)+o(N)$ and $f(m)\ge N+\sqrt N/2$. On the middle
+third of the corresponding $U_k$,
+\[
+   \theta=2^{1-m},\qquad
+   W\le o(2^{-5m})+2^{-2N-\sqrt N}=o(\delta^2).
+\]
+The length is bounded below by an inverse power of $N$, since
+$k=O((\log N)^2)$. This proves (ii).
+\end{proof}

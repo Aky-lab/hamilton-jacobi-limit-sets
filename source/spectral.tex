@@ -1,0 +1,98 @@
+\section{A critical value without a first derivative}\label{sec:spectral}
+
+For $H$ as in \eqref{eq:H}, let $k_h$ be the constant for the
+undiscounted equation in Theorem~\ref{thm:spectral}. The change
+$v_h=-h\log\varphi_h$ gives the principal eigenvalue problem
+\begin{equation}\label{eq:eigen}
+   (-h\Delta-b\cdot D+V/h)\varphi_h=r_h\varphi_h,\qquad
+                 \varphi_h>0,\quad r_h=-k_h/h .
+\end{equation}
+One can obtain $k_h$ without spectral assumptions. At fixed $h$
+solve the equation with positive discount $\lambda$ in place of
+the coefficient of $u$ in \eqref{eq:discount}. The proof of
+Lemma~\ref{lem:bounds} gives $0\le\lambda u\le\max V$ and
+gradient bounds uniform for $0<\lambda\le1$. Subtract the value
+at one point and take a smooth subsequential limit as
+$\lambda\downarrow0$ using the elliptic estimates there. The
+constant is the limit of minus $\lambda$ times the subtracted
+value. Comparing at extrema of differences gives uniqueness
+of the constant and the strong maximum principle gives uniqueness
+up to constants of the solution. In particular $r_h\ge0$.
+
+\begin{prop}[Comparison at a unique measure]\label{prop:compare}
+Suppose \eqref{eq:discount} has uniformly bounded solutions as
+$h\downarrow0$, and there is a unique admissible probability
+$\mu$. Then
+\begin{equation}\label{eq:mean}
+                        r_h=\int u_h\,d\mu+o(1).
+\end{equation}
+\end{prop}
+\begin{proof}
+For any stationary probability $\nu$ for $h\Delta+B\cdot D$ write
+\[
+        I(B,\nu)=\int\left(V+\tfrac14|B-b|^2\right)d\nu .
+\]
+There is such a probability for every smooth $B$, for instance by
+time averaging the laws of the corresponding diffusion on the
+compact torus. By completing squares in the two equations,
+\[
+ \begin{split}
+ I(B,\nu)&=h\int u_h\,d\nu
+               +\tfrac14\int|B-b+2Du_h|^2\,d\nu,\\
+ I(B,\nu)&=h r_h+\tfrac14\int|B-b+2Dv_h|^2\,d\nu .
+ \end{split}
+\]
+Use the two feedbacks $B_u=b-2Du_h$, $B_v=b-2Dv_h$ and associated
+stationary laws $\nu_u,\nu_v$. It follows that
+\begin{equation}\label{eq:squeeze}
+             \int u_h\,d\nu_v\le r_h\le\int u_h\,d\nu_u .
+\end{equation}
+Both costs are $O(h)$. Any limit of these laws is supported on
+$\{V=0\}$ and invariant under $b$, since for smooth $\phi$
+\[
+   \left|\int b\cdot D\phi\,d\nu\right|
+       \le h\|\Delta\phi\|_\infty+
+                  2\|D\phi\|_\infty\sqrt{I(B,\nu)} .
+\]
+Uniqueness and precompactness of the functions $u_h$ now give
+\eqref{eq:mean}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectral}]
+Take the whole-torus example with speed one and \eqref{eq:scalarbumps}.
+For any allowed $g$, Lemma~\ref{lem:central} and the gradient
+bound imply uniform boundedness of $u_h$. Lemma~\ref{lem:orbit}
+gives the unique admissible measure $\mu$. The critical value is
+zero by testing with the constant function for one inequality
+and integrating $H(q,Df)$ against $\mu$ for the other. The
+Lagrangian $|v+b|^2/4+V$ is nonnegative. It has a zero-action
+invariant probability on $\Gamma$ with $v=-b$, since there
+$DV=0$ and the momentum-zero Hamiltonian trajectory follows
+$-b$. Every minimizing probability must satisfy these same
+pointwise equalities $v=-b$ and $V=0$ almost surely. Its projection
+is admissible and hence it is the stated probability.
+
+By Propositions~\ref{prop:orbit} and \ref{prop:compare},
+\begin{equation}\label{eq:rate}
+      -k_h/h=r_h=\cd\,g(\log_2(1/\sqrt h))+o(1)
+                          =u_h(q)+o(1)\qquad(q\in\Gamma).
+\end{equation}
+For instance take
+\[
+          g(N)=\tfrac12\left(1+\sin(\log\log(N+e^4))\right).
+\]
+Its derivative with respect to $\log N$ has magnitude at most
+$1/8$ and its cluster set is $[0,1]$. This proves \eqref{eq:ranges}.
+In \eqref{eq:isometry} the maximum and minimum of any difference
+of limits coincide because the admissible probability is unique.
+This proves the assertion about additive constants.
+\end{proof}
+
+The normalized solutions $v_h-v_h(q_0)$ of the undiscounted
+problem in this example converge. Indeed the gradient argument of
+Lemma~\ref{lem:bounds} applies using $k_h=O(h)$. The limiting
+formula \eqref{eq:dpp} follows as there, with the added constant
+$k_h$ in the running cost and no discount, and hence so does
+the uniqueness up to constants. Thus convergence of normalized
+correctors can coexist with the entire interval of slopes
+\eqref{eq:ranges}.

@@ -1,0 +1,121 @@
+\section{Encoding a continuum in one real number}\label{sec:coding}
+
+Let $\mathcal Q=[0,1]^{\N}$ with
+$d_{\mathcal Q}(v,w)=\sum_{i\ge1}2^{-i}|v_i-w_i|$.
+Every continuum embeds in $\mathcal Q$. For example take distances
+to a countable dense subset in a compatible metric of diameter at
+most one. The resulting continuous map separates points and the
+domain is compact.
+
+For each $l\ge1$ let $Q_l\in\mathcal Q$ have its first $l$
+coordinates in the grid
+$\{j/(2^l-1):0\le j<2^l\}$ and all remaining coordinates zero.
+The choice of $Q_l$ takes $l^2$ bits. Concatenating these blocks
+for $l=1,2,\ldots$ gives a sequence of bits $(d_j)_{j\ge1}$.
+Realize the sequences as numbers in the compact set
+\begin{equation}\label{eq:cantor}
+  \mathcal C=\left\{c=\sum_{j\ge1}d_j 2^{-D_j}:
+          d_j\in\{0,1\},\quad D_j=2^{2^j}\right\}\subset[0,1].
+\end{equation}
+First disagreement at index $j$ implies distance at least
+$2^{-D_j}/2$, by summing the remaining tail. In particular
+the representation is unique.
+
+Set
+\[
+          R_l=2^{\,2^{\,2^{(l+3)^4}}}.
+\]
+For $c\in\mathcal C$ define $g(N,c)=(g_i(N,c))_{i\ge1}$ to equal
+$Q_1$ up to $R_1$ and to interpolate linearly in $\log N$
+from $Q_l$ to $Q_{l+1}$ on $[R_l,R_{l+1}]$. Each coordinate
+has Lipschitz constant at most $1/8$ in $\log N$. The large
+numbers here allow separation of the bits at a prescribed scale.
+
+\begin{lem}\label{lem:continuum}
+Every subcontinuum $K\subset\mathcal Q$ is the cluster set of
+$g(N,c)$ as $N\to\infty$ for some $c\in\mathcal C$.
+\end{lem}
+\begin{proof}
+For each $n$ choose a finite $1/n$-net in $K$. Starting at any
+point of $K$, visit all points of this net successively using
+finite chains in $K$ with steps less than $1/n$. Such chains
+exist since reachability by these chains partitions $K$ into
+relatively open sets. Proceed to the next net, starting from
+the last point reached, including at least one entry per net.
+This gives a sequence in $K$ with successive distances tending
+to zero and cluster set $K$. Round its $l$-th point to the
+allowed grid for $Q_l$, with the prescribed zero tail. The
+rounding errors tend to zero in $d_{\mathcal Q}$, so the two
+properties persist. Each line segment used in the interpolation
+is within the corresponding step size of its first endpoint.
+This proves the claim without any path connectedness hypothesis.
+\end{proof}
+
+\subsection{Quadratic dependence of the cost}
+
+We now realize each coordinate $g_i$ by potentials depending
+\emph{quadratically} on the single parameter $c$. Denote the
+functions of \eqref{eq:inverse} for this coordinate by
+$a_i(N,c), A_i(N,c), f_i(M,c)$. For an integer $M$ large enough,
+let
+\[
+        j_0(M)=\max\{j:D_j\le\sqrt M\},\qquad
+        j_1(M)=\min\{j:D_j\ge10M\}.
+\]
+The following finite dependence is useful:
+\begin{equation}\label{eq:prefix}
+   f_i(M,c)\ \text{depends only on the first } j_0(M)
+                              \ \text{bits of }c .
+\end{equation}
+Indeed this inverse value is in $[M,2M]$. If $R_l\le2M<R_{l+1}$,
+knowledge through $Q_{l+1}$ suffices on this interval. That requires
+$J=\sum_{n\le l+1} n^2\le(l+2)^3$ bits. The choice of $R_l$ gives
+$D_J\le\sqrt{R_l/2}\le\sqrt M$. If $2M<R_1$, only $Q_1$ is needed.
+All assertions hold for every $i$.
+
+In each $U_k$ of \eqref{eq:scales}, with $M=M_k$, take all binary
+strings $e$ of length $j_1(M)$ and denote their zero-tail
+representatives in \eqref{eq:cantor} by $c_e$. Split $U_k$ into
+$2^{j_1(M)}$ equal intervals $U_{k,e}$ in lexicographic order.
+Since $D_{j_1-1}<10M$, the number of these intervals is at most
+$2\log_2(10M)$, polynomial in $k$. Replace \eqref{eq:scalarbumps}
+by the single common shift and the following family of costs:
+\begin{equation}\label{eq:family}
+ \begin{split}
+ \theta(z)&=\sum_{k,e}2^{1-M_k}\phi_{U_{k,e}}(z),\\
+ W_i(z,c)&=W_*(z)+
+   \sum_{k,e}\left(2^{-2 f_i(M_k,c_e)}
+                +2^{-M_k/2}(c-c_e)^2\right)\psi_{U_{k,e}}(z).
+ \end{split}
+\end{equation}
+Each coefficient of this polynomial in $c$ is flat at zero and in
+$\reg$ with uniform bounds in $i$, by \eqref{eq:absorb}. There is
+no need to extend a function defined on $\mathcal C$ to the real
+line. The expression in \eqref{eq:family} is nonnegative for every
+real $c$, and for each $c$ it vanishes precisely at $z=0$.
+
+\begin{prop}\label{prop:simultaneous}
+For every $c\in\mathcal C$ and every $i$, the two hypotheses of
+Section~\ref{sec:estimate} hold for \eqref{eq:family}, with
+$A=A_i(\cdot,c)$.
+\end{prop}
+\begin{proof}
+Suppose $\theta(z)>0$ in the interval indexed by $(k,e)$ with
+$M=M_k$. When $M>N$ the desired upper bound on $\theta$ in (i)
+is automatic. Otherwise, if $W_i(z,c)\le C\delta^{2-2\epsilon}$,
+then $\psi_{U_{k,e}}=1$ there and
+\[
+      |c-c_e|\le\sqrt C\,2^{-(1-\epsilon)N+M/4}
+                       <\tfrac12\,2^{-\sqrt M}
+\]
+for small fixed $\epsilon$ and large $N$. The first $j_0(M)$
+bits must agree, so $f_i(M,c)=f_i(M,c_e)$ by \eqref{eq:prefix}.
+The argument of Lemma~\ref{lem:weights} gives (i).
+
+For (ii) choose $m=M_k$ just as in that lemma with $A_i(N,c)$.
+Take $e$ equal to the first $j_1(m)$ bits of $c$. The omitted
+tail is at most $2^{-10m}$ and \eqref{eq:prefix} applies. On
+the middle third of this interval the extra cost is at most
+$2^{-m/2-20m}=o(\delta^2)$. The interval still has length bounded
+below by an inverse power of $N$. This proves (ii).
+\end{proof}

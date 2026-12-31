@@ -1,0 +1,134 @@
+\section{One geodesic Hamiltonian}\label{sec:metric}
+
+We now fix a single metric. The parameter $\tau$ in
+Section~\ref{sec:channels} allows us to do this in any prescribed
+$C^\infty$ neighborhood of the standard flat metric. The drift
+is $\tau$ times a fixed smooth field, and the polynomial coefficients
+$V_0,\gamma,\kappa$ in \eqref{eq:quad} are $\tau^2$ times fixed
+smooth functions. Put
+\begin{equation}\label{eq:volume}
+     D_0^{\,g}=(1-V_0-|b|^2/4)(1-\kappa)-\gamma^2,\qquad
+                   \lambda=1/D_0^{\,g}.
+\end{equation}
+For $\tau$ small, $1/2\le D_0^{\,g}\le1$ by \eqref{eq:quad}.
+Use $\Aq=\operatorname{diag}(1,1,\lambda,1)$ as in
+\eqref{eq:matrices}. On $\T^4\times\T^2$ denote the covectors
+by $(p,a,r)$ in the base and the $\xi,\eta$ directions. Define
+\begin{equation}\label{eq:cometric}
+ \boxed{\quad G(q,p,a,r)=|p|_\Aq^2-a b\cdot p+
+        (1-V_0)a^2+2\gamma ar+(1-\kappa)r^2 .\quad}
+\end{equation}
+The coefficients are independent of $\xi,\eta$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric}]
+Since $b_z=0$, the Schur complement of $\Aq$ in \eqref{eq:cometric}
+is
+\[
+            \begin{pmatrix}
+              1-V_0-|b|^2/4&\gamma\\
+              \gamma&1-\kappa
+            \end{pmatrix}.
+\]
+It is positive definite with determinant $D_0^{\,g}$. Thus $G$
+is the squared cometric of a smooth Riemannian metric $g$. Its
+matrix determinant is $\lambda D_0^{\,g}=1$, so $g$ has volume
+density one. The metric tends to the standard flat metric in
+$C^\infty$ as $\tau\to0$. The metric dual fields of $d\xi$ and
+$d\eta$ have horizontal parts $-b/2$ and $0$, respectively,
+and vertical parts independent of $\xi,\eta$. Their divergences
+vanish by volume preservation of $b$. Both forms are therefore
+closed and co-closed.
+
+On the two-plane the zero test function gives
+\[
+   \alpha_G(a\,d\xi+r\,d\eta)
+       \le a^2+r^2-\min_q\left(V_0 a^2-2\gamma ar+\kappa r^2\right)
+       =a^2+r^2
+\]
+by \eqref{eq:quad} and vanishing at $E_0$. For the reverse
+inequality, fix any base point in $E_0$, where $G$ is Euclidean,
+and integrate $G(q,D_q f,a+f_\xi,r+f_\eta)$ over the vertical
+two-torus. The vertical derivatives have mean zero. The average
+is at least $a^2+r^2$.
+
+At $(a,r)=(1,c)$ lift a base function $u$ independently of the
+last two variables. Then
+\[
+   G(q,Du,1,c)-\alpha_G(d\xi+c\,d\eta)
+                    =|Du|_\Aq^2-b\cdot Du-V_c,\qquad
+   \Delta_g u=\divv(\Aq Du).
+\]
+The second identity follows from constant volume density and
+vertical translation invariance. Consequently the lift of the
+solution of \eqref{eq:pde} with $\Jq=\Aq$ solves
+\eqref{eq:metric}. The flat Laplacian uses $\Jq=I$. Uniqueness
+in both cases follows by comparison at extrema of differences.
+By Theorem~\ref{thm:profiles} the two families differ by $o(1)$
+in uniform norm for every fixed $c$. They even have the same
+conclusion for any fixed convex combination of the two Laplacians,
+since the resulting $\Jq$ satisfies \eqref{eq:matrices}.
+Choose $c$ as in Lemma~\ref{lem:continuum} and apply
+\eqref{eq:tracking}. This proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reg}]
+The cutoffs, motions and sums of Section~\ref{sec:weights} lie
+in $\reg$. The coefficient estimates in
+Sections~\ref{sec:coding} and \ref{sec:channels} preserve this
+property in the four-dimensional examples. Equations
+\eqref{eq:volume} and \eqref{eq:cometric} and matrix inversion
+in a compact subset of the positive definite matrices preserve
+the same bounds. This gives the claimed regularity simultaneously
+in every order $s>1$.
+\end{proof}
+
+
+\begin{cor}[An integral class in dimension five]\label{cor:five}
+For each continuum $K$ there is a metric on $\T^5$ arbitrarily
+$C^\infty$ close to flat, of volume density one, for which the
+conclusion of Theorem~\ref{thm:metric} for $K$ holds at the fixed
+integral class $d\xi$ with critical value one.
+\end{cor}
+\begin{proof}
+Choose the code first, so that $V_c$ is fixed. Remove the last
+cyclic variable and use
+\[
+ |p|_\Aq^2-a b\cdot p+(1-V_c)a^2,\qquad
+                   \lambda=(1-V_c-|b|^2/4)^{-1}.
+\]
+The same determinant, harmonicity, averaging and reduction
+arguments apply.
+\end{proof}
+
+\begin{cor}[Abundance inside the parameter set]\label{cor:generic}
+In every nonempty relatively open subset of $\mathcal C$ the
+metric of Theorem~\ref{thm:metric} realizes any given continuum
+for uncountably many parameters. On a dense $G_\delta$ in
+$\mathcal C$ the limit set is a Hilbert cube. On the open dense
+complement of $\mathcal C$ in the real line the solutions converge.
+\end{cor}
+\begin{proof}
+Any finite initial block of bits may be prescribed before coding
+a continuum by Lemma~\ref{lem:continuum}. In each subsequent block
+$l$ one may change its last coordinate arbitrarily, since the
+resulting change in $d_{\mathcal Q}$ is at most $2^{-l}$.
+This gives uncountably many choices. For each member of a countable
+base of nonempty open sets of $\mathcal Q$, requiring $Q_l$ to
+enter it for some $l\ge n$ is open and dense in $\mathcal C$,
+for every $n$. Intersect these requirements. The cluster set of
+$Q_l$ is now all of $\mathcal Q$, so the conclusion follows from
+\eqref{eq:tracking}. Finally $\mathcal C$ is compact with empty
+interior by \eqref{eq:cantor}. Apply \eqref{eq:outside} and
+Theorem~\ref{thm:profiles}.
+\end{proof}
+
+\begin{cor}[Sampling the viscosity]
+For the four-dimensional and metric realizations, fix the parameter and either of the two diffusion operators. The full cluster set persists along every strictly decreasing sequence $h_j\to0$ satisfying
+\[
+  \frac{\log(1/h_{j+1})}{\log(1/h_j)}\longrightarrow1 .
+\]
+In particular $h_j=1/j$ and $h_j=2^{-j}$ both suffice. The same sampling statement holds for the interval of slopes in Theorem~\ref{thm:spectral}.
+\end{cor}
+\begin{proof}
+Put $N_j=\log_2(1/\sqrt{h_j})$. For $N_j\le N\le N_{j+1}$, every coordinate of the code differs from its value at $N_j$ by at most $\log(N_{j+1}/N_j)/8=o(1)$, uniformly in the coordinate. The induced change in \eqref{eq:profile} is at most this bound times $\sup_i w_i$. Apply \eqref{eq:tracking} at the two scales and use the lift for the metric case. Off the code set there is convergence anyway. For the slopes apply the scalar bound directly in \eqref{eq:rate}. Every limiting sequence can thus be replaced by sampled scales with vanishing error.
+\end{proof}

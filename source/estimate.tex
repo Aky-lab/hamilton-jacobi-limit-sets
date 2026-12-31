@@ -1,0 +1,324 @@
+\section{The cost per unit time}\label{sec:estimate}
+
+In the coordinates of Section~\ref{sec:flow} let $Q=(X,Y,Z,t)$
+have the stated drift in $X,Y,t$, with independent additive
+Brownian noises $\delta\beta_\nu B^\nu$ for $\nu=x,y,t$ and fixed
+positive $\beta_\nu$. All noise drivers are independent standard
+Brownian motions. In this section time is denoted by $r$. In the
+transverse coordinate allow
+\begin{equation}\label{eq:transverse}
+  dZ_r=dH_r+\delta^2 d(Q_r)\,dr+\delta\beta_z(Q_r)\,dB^z_r,
+       \qquad |d|\le C,\quad 0<c\le\beta_z\le C .
+\end{equation}
+Here $d,\beta_z$ are smooth, and $H$ is an adapted continuous
+finite variation process with $H_0=0$. In the applications it is
+an integrated smooth feedback for each $\delta$. We only consider
+strong solutions adapted to the driving Brownian motions. Write
+$M^\nu$ for the four noise martingales, including the factor
+$\delta$.
+We work either on the whole
+torus or with killing at the ends of a fixed open $z$-interval
+containing zero. Write
+\[
+ N=\log_2(1/\delta),\qquad \frac12\le a(N)\le1,\qquad
+ A(N)=N a(N),\qquad
+ L(N)=(\log 2)\left(1-\frac{1}{2a(N)}\right).
+\]
+We use the following two hypotheses on the coefficients. Constants
+may depend on the fixed model.
+\begin{enumerate}
+\item[(i)] For all sufficiently small fixed $\epsilon>0$ and all
+fixed $C>0$, whenever $W(z)\le C\delta^{2-2\epsilon}$,
+\begin{equation}\label{eq:affordable}
+              \theta(z)\le C' 2^{-A(N)+C_0\epsilon N}
+\end{equation}
+for large $N$, with $C_0$ independent of $\epsilon,C$.
+\item[(ii)] There is an integer $m=m(N)$ with
+$A(N)+\sqrt N\le m=A(N)+o(N)$. There is an interval
+$I_N$ tending to zero, of length at least $cN^{-k}$ for some fixed
+$c,k>0$, on which $\theta$ is constant and
+\begin{equation}\label{eq:plateau}
+                 \sup_{I_N}|\theta-2^{1-m}|\le C\delta,\qquad \sup_{I_N} W=o(\delta^2).
+\end{equation}
+\end{enumerate}
+The cost $\cV$ can include the nonnegative increase allowed after
+\eqref{eq:cost}, vanishing identically for $z$ near zero.
+
+Fix positive $B_0,C_1$ and put $\rho=\delta^{1-\epsilon}$. For a
+time $T$ the event $\mathcal G_T$ requires no killing up to $T$,
+\begin{equation}\label{eq:scaledgood}
+  \max_\nu\sup_{0\le r\le T}|M^\nu_r|+\int_0^T|dH_r|\le C_1\rho,
+       \quad \int_0^T\cV(Q_r)\,dr\le B_0\delta^2T .
+\end{equation}
+Write
+\[
+ \cZ_T(q,D)=\Ebb_q\left[\exp\left(-\delta^{-2}\int_0^T\cV(Q_r)\,dr
+           \right)\one_{\mathcal G_T}\one_{\{Q_T\in D\}}\right].
+\]
+
+\begin{prop}[Two bounds on finite time intervals]\label{prop:cost}
+For $K\ge1$ fixed and $T=KN$, hypothesis (i) gives
+\begin{equation}\label{eq:lowercost}
+ -T^{-1}\log\sup_q\Pbb_q(\mathcal G_T)
+      \ \ge\ L(N)-C_2(\epsilon+K^{-1})-o(1).
+\end{equation}
+Here $C_2$ is independent of $K$ and of sufficiently small $\epsilon$.
+Under (ii), with $H\equiv0$, there are nonempty compact sets $D_N$ in the interior
+such that for $T=m+1$,
+\begin{equation}\label{eq:uppercost}
+ -T^{-1}\log\inf_{q\in D_N}\cZ_T(q,D_N)
+                  \ \le\ L(N)+o(1).
+\end{equation}
+In both estimates $o(1)$ is as $\delta\to0$, keeping the other
+parameters fixed.
+\end{prop}
+
+\subsection{Restriction of the possible visits}
+
+We first prove \eqref{eq:lowercost}. Work on $\mathcal G_T$. There
+is a time with $W(Z_r)\le B_0\delta^2$. The oscillation of the $z$
+coordinate is $O(\rho)$ by \eqref{eq:transverse} and
+\eqref{eq:scaledgood}. For smooth
+nonnegative $W$ with bounded second derivative, $\sqrt W$ is
+Lipschitz. This follows by Taylor's inequality giving
+$|W'|^2\le2\|W''\|_\infty W$ on a periodic extension, or locally
+on a compact subinterval about zero. Thus $W(Z_r)\le C\rho^2$
+throughout, and \eqref{eq:affordable} applies.
+
+Choose $r_0\in[0,1)$ deterministically from the starting phase so that
+$t(0)+r_0=0$ modulo one. Set $n=\lfloor T-r_0\rfloor$. Use samples
+at $r_j=r_0+j$, $0\le j<n$, and write $x_j,y_j$ for their first
+two coordinates in the chart. We justify that they are in this chart.
+The phase is within $O(\rho)$ of its deterministic value throughout.
+Each full step has a fixed subinterval in the gate with $\chi$ bounded
+below. Somewhere on that subinterval $P\le C\delta^2 T$. Up to
+that point the first two drifts have been at rest since $r_j$.
+Compactness and the definition of $P$ show that the sample must
+satisfy one of
+\begin{equation}\label{eq:letters}
+ \begin{split}
+ S:\quad & |x_j|\le0.65,\quad |y_j|\le1.4 ,\\
+ E:\quad & |x_j-1|\le C\sqrt{\rho},\quad |y_j|\le C\sqrt{\rho} .
+ \end{split}
+\end{equation}
+Here $\delta\sqrt T=o(\rho)$. These conditions label the samples
+unambiguously.
+
+By Gronwall's inequality on each step, the path stays within $C\rho$
+of the deterministic motion starting from the sample with phase
+zero. In particular it stays on the prescribed enlarged tubes. In an
+$S$ step it obeys exactly \eqref{eq:linearS} with its actual stochastic
+phase and the additive noises. No reduction modulo the torus periods
+is needed along these steps. The two maps give
+\begin{equation}\label{eq:recur}
+ \begin{split}
+ S:\quad & x_{j+1}=2x_j+O(\rho),\qquad
+                  y_{j+1}=y_j/2+O(\rho),\\
+ E:\quad & x_{j+1}=(x_j-1)^2-y_j+\theta(Z_{r_j})+O(\rho),
+                   \qquad y_{j+1}\ge1/2 .
+ \end{split}
+\end{equation}
+After the first $E$ visit, at every subsequent sample we have
+$y_j\ge-C\rho$, by the contracting recurrence and the positive reset.
+This one-sided estimate is important since the gate alone gives
+only $y_j\ge-C\sqrt\rho$. Thus at an $E$ visit other than the first,
+\[
+             x_{j+1}\le C(\rho+2^{-A(N)+C_0\epsilon N}).
+\]
+If there are $l$ letters $S$ from this output to the next $E$
+visit, its input has to satisfy
+$1/2\le C2^l(\rho+2^{-A(N)+C_0\epsilon N})$. In particular
+\begin{equation}\label{eq:gap}
+               l\ge(a(N)-C_3\epsilon)N
+\end{equation}
+for large $N$, where $C_3$ is fixed. For sufficiently small
+$\epsilon$, $a(N)-C_3\epsilon\ge1/4$. The number $p$ of letters
+$E$ is at most $2+T/((a(N)-C_3\epsilon)N)$.
+
+
+\subsection{The probability of an itinerary}
+
+Fix the whole phase noise path satisfying its bound in
+\eqref{eq:scaledgood}. The remaining Brownian motions are independent
+of this choice. For a run of $l\ge1$ consecutive letters $S$, consider
+the auxiliary linear equation on $\R$ for the expanding coordinate
+starting at the run's initial sample $r$. Its value at $r+l$ is
+\begin{equation}\label{eq:gauss}
+   \exp\left(\int_r^{r+l}\ell(t(v))\,dv\right)X_r+
+     \delta\beta_x\int_r^{r+l}
+       \exp\left(\int_w^{r+l}\ell(t(v))\,dv\right)dB_w^x .
+\end{equation}
+Conditionally on the history up to $r$ and the phase path, this is
+Gaussian with standard deviation between $c\delta2^l$ and
+$C\delta2^l$. Indeed the first exponent is $l\log 2+O(l\rho)$,
+and for any $w$ the exponent in the stochastic integral is
+$(r+l-w)\log 2+O(1+l\rho)$. Here $l\rho=o(1)$.
+
+For an $S$ run ending at a letter $E$, its terminal coordinate has
+to lie in an interval of length $C\sqrt\rho$. The conditional
+probability of this constraint on \eqref{eq:gauss} is at most
+\[
+             C 2^{-l+(1/2+\epsilon/2)N}.
+\]
+For the last run, if the word ends in $S$, use only that the
+coordinate at its final sample is bounded, using $l-1$ linear
+steps. This costs a factor at most $C 2^{-l+N}$. Both bounds
+remain valid for empty runs, and the second for $l=1$.
+
+These are inclusions in events for the unrestricted linear noise
+increments. In particular we have not conditioned the Gaussian
+in \eqref{eq:gauss} to stay in a tube, or even to satisfy the noise
+bound. For a fixed word, impose the indicated terminal constraints
+on the auxiliary solutions, starting each at the actual position
+at the beginning of its run. One can give the initial coordinate an
+arbitrary value if outside the chart. The constraints are measurable
+at the respective end times, with uniform conditional bounds at
+the start times. Successive conditioning therefore multiplies the
+bounds. The $E$ steps themselves require no probability estimate.
+Summing the run lengths, the probability of the good event with
+that word is at most
+\[
+                 C^{p+1}2^{-n+p+(1/2+\epsilon/2)Np+N}.
+\]
+For fixed $K$ the number of possible words is polynomial in $n$ by
+\eqref{eq:gap}. Taking logarithms after summing and integrating in
+the phase path gives the lower rate bound
+\[
+   (\log 2)\left(1-\frac{1/2+\epsilon/2}{a(N)-C_3\epsilon}
+                         -\frac{3}{K}\right)-o(1).
+\]
+Since $a(N)\ge1/2$, this proves \eqref{eq:lowercost}.
+
+\subsection{Returns from a plateau}
+
+For \eqref{eq:uppercost}, use the interval $I_N$ of (ii), and let
+$J_N$ be its closed middle half. Take
+\begin{equation}\label{eq:D}
+ D_N=\left\{|x-1|\le\sqrt\delta,\quad |y-2^{-m}|\le\delta,\quad
+          z\in J_N,\quad |t|\le1/100\right\},
+\end{equation}
+where phase is measured about zero on the circle. Start at any
+point of $D_N$ and run for $T=m+1$ units of time.
+
+First work with the shift frozen at its constant value on $I_N$.
+In this auxiliary model the paths in $X,Y,t$ are independent of
+the transverse noise driver. Impose on the phase noise that the
+supremum of its displacement on the first unit interval is at most
+$C_4\delta$, on $[0,T]$ at most $m^2\delta$, and that the phase
+returns to the interval in \eqref{eq:D} at $T$. The probability
+is bounded below independently of the starting point. At this
+integer time the free endpoint is a centered Gaussian displacement
+of order $\delta\sqrt T$ from the initial phase. Even at an
+endpoint of the interval, one inward half of the Gaussian up to a
+vanishing tail is allowed. Subtract the first-interval failure
+probability with $C_4$ large, and the full-interval failure
+probability $O(\exp(-c m^3))$. Impose the first-unit bound
+$C_4\delta$ also on the two planar noise displacements, still with
+uniformly positive probability.
+By \eqref{eq:maps}, the plateau and Gronwall's inequality on that
+unit interval, the shift $2^{1-m}+O(\delta)$ combines with
+$-Y_0=-2^{-m}+O(\delta)$ to give
+\begin{equation}\label{eq:postE}
+    X_1=2^{-m}+O(\delta),\qquad Y_1=1+O(\sqrt\delta).
+\end{equation}
+This comparison uses the exact deterministic time-one map at the
+initial phase, which can differ from zero by $1/100$.
+
+Fix the phase path and the planar first-unit history satisfying
+these conditions. For the next $m$ steps use auxiliary independent
+linear equations for $X,Y$ on the line. In every unit the integral
+of $\ell$ is $\log 2$ up to $O(m^2\delta)$.
+By \eqref{eq:gauss} and \eqref{eq:postE}, the mean and standard
+deviation of the final expanding coordinate satisfy
+\begin{equation}\label{eq:finalX}
+  |\Ebb X_T-1|\le C(m^3\delta+2^m\delta),\qquad
+       c2^m\delta\le\operatorname{sd}(X_T)\le C2^m\delta .
+\end{equation}
+These are conditional moments of the auxiliary solution. Since
+$m\ge N/2$, the interval of radius $\sqrt\delta$ has radius at
+most a fixed multiple of this standard deviation, and its center
+is within a fixed number of standard deviations of the mean.
+Its probability is at least $c2^{-m+N/2}$. The contracting
+coordinate has mean $2^{-m}(1+O(\sqrt\delta+m^3\delta))
+=2^{-m}+O(\delta)$ and standard deviation between $c\delta$
+and $C\delta$, using the last unit for the lower bound. Thus
+$|Y_T-2^{-m}|\le\delta$ has probability at least $c$.
+From the product bound subtract the probability that either of
+the two noise displacements measured from time one exceeds
+$m^2\delta$ in supremum. This loss is $O(\exp(-c m^3))$, negligible
+even compared with $2^{-m+N/2}$ since $m\le N+o(N)$.
+
+
+It remains to check that these successful auxiliary paths actually use
+the linear dynamics. On a single step the noise error at every time,
+relative to the linear ordinary equation with the given phase path,
+is $O(m^2\delta)$ by Gronwall's inequality. For integer times
+$1\le i<T$ the auxiliary recurrences therefore take the form
+\[
+ X_{i+1}=(2+O(m^2\delta))X_i+O(m^2\delta),\qquad
+ Y_{i+1}=(\sigma+O(m^2\delta))Y_i+O(m^2\delta).
+\]
+Solve the first recurrence backwards from the prescribed final
+interval, and the second forwards from \eqref{eq:postE}. Both are
+now contractions, giving
+\[
+   X_i=2^{-(T-i)}+O(\sqrt\delta+m^2\delta),\qquad
+   |Y_i|\le1+O(\sqrt\delta+m^2\delta),\quad 1\le i<T .
+\]
+Thus at these inputs $|X_i|\le0.55$ and $|Y_i|\le1.15$ for small
+$\delta$. On each step the auxiliary paths stay in the enlarged
+linear tubes by the same one-step estimate and the phase bound.
+Uniqueness of solutions identifies them with the genuine paths,
+step by step.
+
+We now impose the transverse conditions. Conditional on the three
+other Brownian paths, solve \eqref{eq:transverse} with $H=0$ in
+the frozen model. The coefficients in this one-dimensional
+equation are functions of time and $Z$, with the same bounds as
+before, since the other three coordinates have already been
+determined. Extend the coefficients boundedly with positive noise
+coefficient outside the band if necessary. Write $M=M^z$ and
+$R=\delta\sqrt T$. Conditionally,
+\[
+ \Ebb M_T=0,\qquad cR^2\le\Ebb M_T^2\le CR^2,\qquad
+                   \Ebb M_T^4\le CR^4 .
+\]
+These follow by It\^o isometry and the fourth-moment formula.
+Interpolation gives $\Ebb |M_T|\ge cR$, so both positive and
+negative parts have expectation at least $cR/2$. Consequently
+either specified sign with $c_5 R\le |M_T|\le C_5'R$ has
+probability at least $c_6>0$, by taking $c_5$ small, $C_5'$ large
+and bounding the tails by the second moment. Choose the sign
+directed into the longer portion of $J_N$ from the starting point.
+The drift displacement is $O(\delta^2T)=o(R)$ and $|J_N|\gg R$.
+Subtracting the probability of $\sup_{r\le T}|M_r|>m^2\delta$,
+which tends to zero by the maximal inequality, leaves uniformly
+positive conditional probability of ending in $J_N$ while staying
+in $I_N$ throughout. On this event the frozen and actual equations
+agree up to $T$ by pathwise uniqueness. This step uses no
+independence between the transverse diffusion coefficient and
+the planar path.
+
+The gate is passed during the inactive part of each step. On steps
+starting at $1,\ldots,T-1$ the first two coordinates stay in $S_0$
+during the gate, so $P=0$. On the first step, $P=O(\delta^2)$
+there by \eqref{eq:D} and the first-unit noise bounds. There are
+no further gate passages. The integral of the remaining cost divided
+by $\delta^2$ is $o(T)$ by \eqref{eq:plateau}. The paths satisfy
+\eqref{eq:scaledgood} for any fixed positive $B_0,C_1$ and small
+$\delta$. Altogether,
+\[
+               \inf_{q\in D_N}\cZ_T(q,D_N)
+                  \ \ge\ c2^{-m+N/2}\exp(-O(1)-o(T)).
+\]
+As $m=Na(N)+o(N)$, this is \eqref{eq:uppercost}. The proof
+of Proposition~\ref{prop:cost} is complete.
+
+\begin{remark}
+The extra margin of at least $\sqrt N$ in $m$ makes it possible to have cost
+$o(\delta^2)$ on the plateau itself, with no change in the limiting
+formula. The estimate \eqref{eq:finalX} allows $2^m\delta$ to grow.
+For such $m$ the final interval is a rare event for the auxiliary
+linear equation. The backward contraction is what keeps the
+successful paths in the prescribed chart.
+\end{remark}

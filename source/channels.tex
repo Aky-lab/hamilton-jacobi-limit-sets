@@ -1,0 +1,156 @@
+\section{Disjoint bands on one torus}\label{sec:channels}
+
+Use physical unit-torus coordinates $(q_1,q_2,z,t)$. We will
+construct one drift $b$ and a polynomial family
+\begin{equation}\label{eq:quad}
+       V_c=V_0-2\gamma c+\kappa c^2,\qquad
+           V_c\ge0\ (c\in\R),\qquad 0\le\kappa\le1/2 .
+\end{equation}
+All coefficients vanish to infinite order along
+$E_0=\{z=0\}$. This set fixes the additive normalization.
+
+\subsection{Gluing and a boundary inequality}
+
+Fix $0<\tau\le1$. For $i\ge1$ put
+\[
+  z_i=2^{-i-1},\quad d_i=2^{-i-5},\quad
+  Z_i=(z-z_i)/d_i,\quad s_i=\tau\exp(-\exp(1/d_i)).
+\]
+The open strips $|Z_i|<2$ are pairwise disjoint. In
+$\Omega_i=\{|Z_i|<1\}$ place \eqref{eq:speed} at speed $s_i$,
+with transverse coordinate $Z_i$ and coefficients
+\eqref{eq:family}. Use the same first two spatial charts centered
+at $(q_1,q_2)=(0,0)$ and the same phase $t$. Write $\Gamma_i$
+for $(0,0,z_i,t)$ and $\mu_i$ for its uniform probability.
+Denote by $b^{(i)}$ the resulting physical drift, defined also
+for $|Z_i|<2$. It has zero $z$ component and zero divergence.
+Multiplication by a function of $z$ preserves both properties.
+
+Choose cutoffs in $\reg$ as follows, all between zero and one.
+Let $\zeta(Z)$ equal one for $|Z|\le 3/2$ and be supported in
+$|Z|<2$. Let $\lambda_0$ equal one near $|Z|=1$ and be supported
+in $3/4<|Z|<5/4$. Let $\lambda_1$ equal one on $\supp\lambda_0$
+and be supported in $1/2<|Z|<3/2$. Fix $M_0>C_5+2$, with $C_5$
+as in Lemma~\ref{lem:central}, and choose
+$D_0>1+4M_0^2\|\lambda_0'\|_\infty^2$. Define, in the $i$-th strip,
+\begin{equation}\label{eq:glue}
+ \begin{split}
+ b&=\zeta(Z_i)b^{(i)},\\
+ V_c&=(1-\zeta(Z_i))\,V_*(z)
+        +\zeta(Z_i)s_i^2\big(W_i(Z_i,c)+\chi(t)P\big)
+        +D_0s_i^2 d_i^{-2}\lambda_1(Z_i),
+ \end{split}
+\end{equation}
+where $V_*(z)=\tau^2\omega_0(\sin^2(\pi z))$ with \eqref{eq:omega}.
+Elsewhere set $b=0$, $V_c=V_*$. Formula \eqref{eq:quad} follows
+from the individual nonnegative summands in \eqref{eq:family}
+and their disjoint supports. In particular its homogeneous quadratic
+extension $a^2 V_0-2ad\gamma+d^2\kappa$ is nonnegative for all
+real $a,d$. The zero set of $V_c$ is independent of $c$.
+
+All these data are in $\reg$. The scaled local coefficients have
+uniform bounds before the $Z_i$ rescaling. This includes the drift
+by composition with the common $\theta$. The losses $d_i^{-r-2}$
+in order $r$ are absorbed by $s_i$ using \eqref{eq:absorb} with
+$u=1/d_i$. For the term $\zeta(Z_i)V_*(z)$ note that $z$ is
+comparable to $d_i$ on the strip. The analytic function
+$1/\sin^4(\pi z)$ there varies by at most a small constant on a
+complex disk of radius $c_1d_i^5$ about each real center, for
+$c_1$ small. The Cauchy bound on derivatives of $V_*$ on the
+strip is thus
+\[
+    r!(C d_i^{-5})^r\exp(-c_2\exp(c_3d_i^{-4})).
+\]
+Use the product rule and \eqref{eq:absorb} as before. In each
+case fixed derivatives tend to zero at the accumulating slice.
+The estimates apply to the individual polynomial coefficients.
+
+Consider \eqref{eq:pde} for $V_c$ and \eqref{eq:matrices}. For
+each fixed $i$ the function
+\[
+                        B_i(z)=M_0 s_i\lambda_0(Z_i)
+\]
+extended by zero is a subsolution for small $h$. Indeed
+$b\cdot DB_i=0$. On its support the last summand of
+\eqref{eq:glue} exceeds $|DB_i|_{\Aq}^2$ by at least $s_i^2 d_i^{-2}$.
+This absorbs $h(B_i-\divv(\Jq DB_i))$ for sufficiently
+small $h$ with $i$ fixed. Elsewhere the subsolution inequality
+is immediate. By comparison $u_h\ge B_i$. Thus on
+$\partial\Omega_i$ the value is at least $M_0s_i$. By
+Lemma~\ref{lem:central}, for small $h$ the minimum in the band
+is at most $(C_5+1)s_i$. This proves \eqref{eq:boundary} in
+each band with $\gamma=s_i$. No common threshold in $h$ over
+all bands is required.
+
+\subsection{Values on the zero-cost orbits}
+
+We display the parameter in the notation $u_{h,c}$ when needed.
+The family is bounded and equi-Lipschitz for $0<h\le1$ and $c$
+in any fixed compact interval, and
+\begin{equation}\label{eq:reference}
+                  u_{h,c}|_{E_0}\longrightarrow0
+                       \quad\text{uniformly}.
+\end{equation}
+To see this, fix $q_*\in E_0$ and use \eqref{eq:stationary} in
+all four variables with $J=|q-q_*|^4$ near the point. Since
+$b,V_c$ are flat there, the expectation of the right-hand
+integrand is $O(h^{3/2})$ using the sixth moments and
+$B=-\Jq DJ$. By the gradient bound the value at $q_*$ differs
+from its expectation by $O(h^{1/4})$. This proves pointwise
+convergence uniformly on bounded parameter intervals, hence
+\eqref{eq:reference} by equicontinuity, and boundedness on
+the entire torus. The matrices are held fixed here.
+
+Within each closed band the unique admissible probability is
+$\mu_i$. Globally every admissible probability is a mixture of
+these and a probability supported on $E_0$. Indeed the bands
+are invariant because the transverse component vanishes, and
+elsewhere the potential is positive except at $E_0$. The critical
+value is zero, by testing with constants and evaluating any
+test function at $E_0$ where the value of the Hamiltonian is $|Df|_\Aq^2$.
+
+Put $N_h=\log_2(1/\sqrt h)$ and $w_i=\cd s_i$. In particular
+$w_i>0$ and $w_i\to0$. Propositions~\ref{prop:simultaneous}
+and \ref{prop:orbit} give, for each fixed $i$,
+\begin{equation}\label{eq:coordinate}
+       \sup_{\Gamma_i}|u_{h,c}-w_i g_i(N_h,c)|\to0
+                                      \qquad(c\in\mathcal C).
+\end{equation}
+The convergence is uniform in $c\in\mathcal C$. We give the
+details because they also govern perturbations of the cohomology
+class. The central bound and the subsolution above are uniform
+on compact parameter intervals for each fixed band, by the
+common flatness estimates. In Proposition~\ref{prop:transfer}
+one may take a subsequence $c_h\to c_0$. The potentials converge
+uniformly and have the same zero set, so that every limiting
+occupation measure on good paths in this band is still $\mu_i$.
+The proof of \eqref{eq:lowercost} uses only uniform smooth bounds,
+\eqref{eq:affordable} and fixed geometry. In particular the
+Lipschitz constants of $\sqrt{W_i}$ are uniformly bounded. In
+\eqref{eq:uppercost} the length and potential estimates on the
+chosen intervals in Proposition~\ref{prop:simultaneous} are uniform
+as well. The $o(N)$ overshoot is uniform because $A_i(N,c)$ lies
+between $N/2$ and $N$ and the successive scale ratios tend to one.
+Finally the proof of \eqref{eq:dpp} passes to the limit for
+$c_h\to c_0$ using uniform convergence of the costs. This gives
+the oscillation conclusion on $\Gamma_i$ and proves the asserted
+uniformity.
+
+For $c$ outside $\mathcal C$, one has instead
+\begin{equation}\label{eq:outside}
+                 \sup_{\Gamma_i}|u_{h,c}-w_i|\to0 .
+\end{equation}
+Indeed, for $c$ a positive distance from $\mathcal C$, an active
+shift at any $M_k\le N$ costs at least
+$\dist(c,\mathcal C)^2 2^{-N/2}$. This precludes such a shift
+in hypothesis (i). Thus (i) holds with $A(N)=N$. For (ii) use
+$m=\lceil N+\sqrt N\rceil$ and the interval $[-2/N,-1/N]$
+in the model coordinate. There $\theta=0$,
+$2^{1-m}\le\delta$ for large $N$ and $W_i=W_*=o(\delta^2)$. This proves
+\eqref{eq:outside} locally uniformly off $\mathcal C$.
+The same return argument on this negative interval gives
+\begin{equation}\label{eq:allbox}
+             0\le u_{h,c}|_{\Gamma_i}\le w_i+o(1)
+\end{equation}
+uniformly on any compact parameter interval, by the upper
+bound alone in Proposition~\ref{prop:orbit}.

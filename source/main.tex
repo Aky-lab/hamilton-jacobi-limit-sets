@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1.18in,bottom=1.12in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{rgb}{0.065,0.175,0.255}
+\definecolor{accent}{rgb}{0.53,0.18,0.095}
+\definecolor{muted}{rgb}{0.29,0.35,0.4}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Every Continuum as a Hamilton–Jacobi Limit Set for One Near-Flat Metric},pdfauthor={Akram Younso (project director and contact)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Universal nonselection}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\footnotesize\color{muted}Preprint v1.0 \quad / \quad 31 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheoremstyle{result}{10pt}{10pt}{\itshape}{}{\bfseries\color{accent}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\st}{\mathop{\rm spt}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cl}{\operatorname{Clust}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\opt}{\operatorname{Opt}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\figpdf}[2]{\par\medskip\noindent\hfil\XeTeXpdffile "#1" width #2\hfil\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.2pt}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\raggedbottom
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\OO}{O(h^\infty)}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\spec}{\operatorname{spr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+
+\newcommand{\reg}{\mathcal R}
+\newcommand{\Aq}{\mathcal A}
+\newcommand{\Jq}{\mathcal J}
+\newcommand{\Pq}{\mathcal P}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\Ebb}{\mathbb E}
+\newcommand{\Pbb}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\aaO}{\mathcal O}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sh}{\sigma}
+\newcommand{\Ltwo}{\log 2}
+\newcommand{\astc}{c_*}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\cd}{c_*}
+\newcommand{\Exp}{\mathsf{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\la}{\lambda}
+\newcommand{\ddt}{\,dt}
+\newcommand{\od}{\mathrm{d}}
+\newcommand{\Rn}{\mathbb R}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\vu}{\widetilde u}
+\newcommand{\brac}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\input{front}
+\input{principle}
+\input{transfer}
+\input{flow}
+\input{estimate}
+\input{weights}
+\input{local}
+\input{spectral}
+\input{coding}
+\input{channels}
+\input{profiles}
+\input{metric}
+\input{notes}
+\end{document}
